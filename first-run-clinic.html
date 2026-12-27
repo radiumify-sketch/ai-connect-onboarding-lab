@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A WordPress onboarding case study, a community pilot run sheet, and a local feedback card.">
+  <title>Before Upload · AI Connect First-run Clinic</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="clinic.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>AI Connect Lab</a>
+      <nav aria-label="Clinic navigation">
+        <a href="#evidence">Evidence</a>
+        <a href="#runbook">Pilot run sheet</a>
+        <a class="nav-preview" href="#feedback">Feedback card</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="container clinic">
+    <header class="clinic-lead">
+      <p class="eyebrow">First-run clinic · case study · Dec 27, 2026</p>
+      <h1>Before <em>Upload.</em></h1>
+      <p>A WordPress site owner with plugin permissions and no ZIP needs one decision before anything else. Can they start installing today, or do they need a developer to build the file?</p>
+      <a class="button primary" href="#runbook">Run the pilot</a>
+    </header>
+
+    <section class="clinic-section" id="evidence" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">What the owner sees</h2>
+      <div class="clinic-grid">
+        <article class="clinic-card">
+          <h3>Documented friction</h3>
+          <p>The Without code page introduces WordPress as a no-code path. Its installation steps then ask for a plugin ZIP that a developer builds. The WordPress quickstart explains the build, and #1632 already proposes an upfront notice and a download link once official release assets are available. #825 covers the missing link from Without code. Reviewed December 27, 2026.</p>
+          <p class="reference"><a href="https://tensorpass.app/docs/without-code#wordpress">Without code</a> <a href="https://tensorpass.app/docs/quickstart/wordpress#install-the-plugin">WordPress quickstart</a> <a href="https://github.com/tensorpass/aiconnect/issues/1632">Issue #1632</a> <a href="https://github.com/tensorpass/aiconnect/issues/825">Issue #825</a></p>
+        </article>
+        <article class="clinic-card">
+          <h3>What the browser checks establish</h3>
+          <p>In a December 27 Safari check, the WordPress disclosure opened and the live chat component registered. Homepage checks displayed multiple error messages with unstable connectivity. A user-reported 07:11 UTC check returned a tools message with three free answers left. The cause is unknown.</p>
+          <p class="reference"><a href="#verification">See exactly what was verified</a></p>
+        </article>
+      </div>
+      <div class="clinic-callout">
+        <h3>Proposed lead for site owners</h3>
+        <blockquote>Already have <code>aiconnect.zip</code>? Upload it from Plugins in WordPress. Need the ZIP? Ask a developer to build it using the linked instructions. They’ll need Node.js 26+, npm, bash and zip.</blockquote>
+        <p>Give readers two actions at the point where they choose WordPress. Keep WordPress 6.5+, PHP 8.1 and plugin-upload permission with the install path. Make the link a download action only after a tagged release has an uploadable asset. If a live trial stalls, keep the written setup route available so an answer failure does not end the evaluation.</p>
+        <details class="clinic-details">
+          <summary>Proposed documentation edits for #1632</summary>
+          <ul class="proposal-copy">
+            <li><strong>Without code introduction.</strong> “For WordPress, a developer builds the plugin ZIP first. Once you have it, you can upload it and add the chat from the WordPress editor.”</li>
+            <li><strong>WordPress quickstart, before the install steps.</strong> “If you need the ZIP, ask a developer with Node.js 26+, npm, bash and zip to follow the build steps below. To install it, you’ll need WordPress 6.5 or later, PHP 8.1 and permission to upload plugins.”</li>
+          </ul>
+          <p>Once an official release includes an uploadable ZIP, link that exact asset on both pages. The edits are proposed. The published pages were reviewed, and their editable source was unavailable for a patch.</p>
+          <p class="reference"><a href="https://tensorpass.app/docs/without-code#wordpress">Without code</a> <a href="https://tensorpass.app/docs/quickstart/wordpress#install-the-plugin">WordPress quickstart</a> <a href="https://github.com/tensorpass/aiconnect/issues/1632">Existing issue #1632</a></p>
+        </details>
+      </div>
+    </section>
+
+    <section class="clinic-section" id="runbook" aria-labelledby="runbook-title">
+      <h2 id="runbook-title">Community pilot run sheet</h2>
+      <p>Recruit WordPress owners or editors who can upload plugins and have no ZIP or developer at hand. Aim for eight people who have never installed AI Connect. Compare the current public page with the candidate WordPress route using four people per version. Keep participants on one version so the first read stays independent.</p>
+      <details class="clinic-details">
+        <summary>Copy-ready pilot invitation</summary>
+        <p>Do you manage a WordPress site and have five minutes to try an onboarding guide? We’re checking whether it tells you where to get the AI Connect ZIP and what to do when you don’t have it. You won’t install anything, sign in, or send a chat prompt. We’ll record the step you reached and whether the written next action was clear. Please leave out credentials, site URLs and account details.</p>
+      </details>
+      <ol class="steps clinic-steps">
+        <li>Show the assigned page at its starting view. Say, “You can upload plugins and want chat about your published posts. You do not have the AI Connect ZIP. What would you do next?” Start a two-minute timer. Avoid hints.</li>
+        <li>Record whether the first action is appropriate for the page shown. For today’s documented route, a correct response is to find the build instructions and hand them to a developer. The moderator fills out the feedback card after the task. If a tagged ZIP ships, update the scoring key to accept the official download.</li>
+        <li>Give a second scenario. “You can reach the guide, but the live demo displays an error. Find the written next step.” Record whether the owner continues without repeated chat attempts. Use a printed error example so connectivity does not change the task.</li>
+      </ol>
+      <div class="clinic-grid">
+        <article class="clinic-card">
+          <h3>What to count</h3>
+          <p>Track independent correct first actions per usable session, time to that action, and successful returns to the written guide. Count transport-blocked sessions separately and recruit up to two replacements total. Defer the decision if either version still has fewer than four usable sessions. Move to wider review if at least 3 of 4 candidate readers find the correct step within two minutes, at least 3 of 4 recover to the written guide without a hint, the candidate matches or exceeds the current page on both measures, and nobody mistakes the build link for a download. Treat the results as directional.</p>
+        </article>
+        <article class="clinic-card">
+          <h3>Where feedback goes</h3>
+          <p>Summarize counts and one anonymized example under #1632 for ZIP or copy friction after permission to share. Note overlap with #825. Track browser or chat symptoms separately with timestamp and the exact public error when it is useful. Check #1623 before opening new error-recovery work and leave root cause open until it is reproduced.</p>
+          <p class="reference"><a href="https://github.com/tensorpass/aiconnect/issues/1623">Existing error-recovery discussion</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="clinic-section" id="feedback" aria-labelledby="feedback-title">
+      <h2 id="feedback-title">Moderator feedback card</h2>
+      <p id="feedback-instructions">Build a text record for a single session. The card runs locally and has no submission destination. Use the controlled choices to keep names, URLs, account details and chat prompts out of the record.</p>
+      <noscript><p>With JavaScript turned off, use a local note. Record the page shown, first action, time, recovery to the written guide and any transport interruption.</p></noscript>
+      <form id="clinic-form" class="clinic-form" aria-describedby="feedback-instructions" hidden>
+        <div class="clinic-fields">
+          <label for="clinic-page">Page shown
+            <select id="clinic-page" name="page" required>
+              <option value="">Choose the page</option>
+              <option>Current Without code page</option>
+              <option>Candidate WordPress route</option>
+            </select>
+          </label>
+          <label for="clinic-action">First action
+            <select id="clinic-action" name="action" required>
+              <option value="">Choose the observed action</option>
+              <option>Found the developer handoff</option>
+              <option>Looked for a ZIP download</option>
+              <option>Tried to upload without the ZIP</option>
+              <option>Needed a hint or got stuck</option>
+              <option>Page unavailable before the task</option>
+            </select>
+          </label>
+          <label for="clinic-time">Time to first action
+            <select id="clinic-time" name="time" required>
+              <option value="">Choose a time band</option>
+              <option>Within 60 seconds</option>
+              <option>61 to 120 seconds</option>
+              <option>Over 120 seconds or no action</option>
+              <option>Timing unavailable</option>
+            </select>
+          </label>
+          <label for="clinic-recovery">Recovery task
+            <select id="clinic-recovery" name="recovery" required>
+              <option value="">Choose the outcome</option>
+              <option>Found the guide without a hint</option>
+              <option>Found the guide with a hint</option>
+              <option>Could not find the guide</option>
+              <option>Recovery task untested</option>
+            </select>
+          </label>
+          <label for="clinic-transport">Transport during the session
+            <select id="clinic-transport" name="transport" required>
+              <option value="">Choose a transport observation</option>
+              <option>No interruption observed</option>
+              <option>Slow connection, task possible</option>
+              <option>Page failed to load</option>
+              <option>Transport unknown</option>
+            </select>
+          </label>
+        </div>
+        <div class="clinic-actions">
+          <button class="button primary" type="submit">Build feedback card</button>
+          <button class="button secondary" type="reset">Clear form</button>
+        </div>
+      </form>
+      <div class="clinic-result" id="clinic-result" hidden>
+        <label for="clinic-output">Feedback card text</label>
+        <textarea id="clinic-output" rows="8" readonly spellcheck="false" aria-describedby="clinic-output-hint"></textarea>
+        <p id="clinic-output-hint">Review and copy this text into your local pilot notes.</p>
+        <button class="button secondary" type="button" id="clinic-copy" hidden>Copy feedback card</button>
+      </div>
+      <p id="clinic-status" role="status" class="clinic-status"></p>
+    </section>
+    <section class="clinic-section" id="verification" aria-labelledby="verification-title">
+      <h2 id="verification-title">What was verified</h2>
+      <div class="clinic-grid">
+        <article class="clinic-card">
+          <h3>Earlier browser checks</h3>
+          <p>In a December 27, 2026 Safari check, the official v0.1.27 component rendered on the original local page. It offered wallet installation and OpenRouter sign-in. No provider was connected and no answer was received. A later Safari spot check showed the guide reflow around 408 px and one visible keyboard focus transition.</p>
+        </article>
+        <article class="clinic-card">
+          <h3>Current work sample</h3>
+          <p>Local tests cover the loader, route navigation and feedback card logic. A browser run of the revised files, a full accessibility review, an AI answer and a WordPress installation remain unverified. The pilot has yet to run.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html">Back to the onboarding lab</a>
+      <span>Local work sample for TensorPass</span>
+    </div>
+  </footer>
+</body>
+</html>

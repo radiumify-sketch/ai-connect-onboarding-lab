@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Choose an AI Connect integration, understand visitor access, and load the real TensorPass chat component locally.">
+  <title>AI Connect Onboarding Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="lab.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>AI Connect Lab</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#paths">Integration paths</a>
+        <a href="#access">Visitor access</a>
+        <a href="#preview">Live component</a>
+        <a class="nav-preview" href="first-run-clinic.html">First-run clinic <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero container" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> TensorPass onboarding lab</p>
+        <h1 id="hero-title">Add AI chat<br>to <em>your site.</em></h1>
+        <p class="intro">Find the right AI Connect integration for your site, see what visitors need to get an answer, and inspect the real chat component locally.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#paths">Find your integration <span aria-hidden="true">↘</span></a>
+          <a class="button secondary" href="#preview">Open component lab <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <figure class="flow">
+        <figcaption>How an answer reaches your site</figcaption>
+        <ol class="flow-track">
+          <li>
+            <span class="node-icon icon-window" aria-hidden="true"></span>
+            <div><strong>Your site</strong><small>AI Connect chat</small></div>
+          </li>
+          <li>
+            <span class="node-icon icon-wallet" aria-hidden="true"></span>
+            <div><strong>Visitor access</strong><small>Wallet, app or web account</small></div>
+          </li>
+          <li>
+            <span class="node-icon icon-provider" aria-hidden="true">✦</span>
+            <div><strong>AI provider</strong><small>Returns the answer</small></div>
+          </li>
+        </ol>
+        <div class="flow-note"><span class="note-dot" aria-hidden="true"></span> A keyed site can also offer unconnected visitors free answers.</div>
+      </figure>
+    </section>
+
+    <section class="section paths-section container" id="paths" aria-labelledby="paths-title">
+      <div class="section-intro">
+        <p class="eyebrow">Setup guide</p>
+        <h2 id="paths-title">Choose an integration path</h2>
+        <p>Pick the setup you can complete with your current permissions and tools. If visitors need answers from your site, check how each route supplies your content.</p>
+      </div>
+
+      <ul class="route-grid" aria-label="Integration routes">
+        <li>
+          <a class="route-card" href="#html-route">
+            <span class="route-icon html-icon" aria-hidden="true">&lt;/&gt;</span>
+            <span class="route-arrow" aria-hidden="true">↗</span>
+            <strong>HTML embed</strong>
+            <span>For a static site or builder that allows custom scripts.</span>
+          </a>
+        </li>
+        <li>
+          <a class="route-card" href="#wordpress-route">
+            <span class="route-icon wp-icon" aria-hidden="true"><span>W</span></span>
+            <span class="route-arrow" aria-hidden="true">↗</span>
+            <strong>WordPress</strong>
+            <span>Requires plugin upload access and an AI Connect ZIP. The documented build needs a developer.</span>
+          </a>
+        </li>
+        <li>
+          <a class="route-card" href="#developer-route">
+            <span class="route-icon dev-icon" aria-hidden="true">{ }</span>
+            <span class="route-arrow" aria-hidden="true">↗</span>
+            <strong>Developer SDK</strong>
+            <span>For an app with a custom UI or its own content tools.</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="route-guide">
+        <details open>
+          <summary id="html-route"><h3>HTML embed</h3></summary>
+          <div class="route-body">
+            <ol class="steps">
+              <li>Confirm your builder lets you include an external script and a custom HTML element. Check the published page if the editor strips scripts from its preview.</li>
+              <li>Add the runnable, keyless snippet for a layout check. To enable keyed visitor benefits, set <code>data-site-key</code> on the script tag to your own public site key.</li>
+              <li>Open the page and test the visitor flow you plan to support. The <code>system</code> instructions give the model context. Reading a catalog or help center requires content tools, typically through MCP.</li>
+            </ol>
+            <div class="code-sample">
+              <div class="code-header"><span>Keyless HTML · version 0.1.27</span><button class="copy-button" type="button" data-copy="html-snippet" hidden>Copy HTML</button></div>
+              <pre><code id="html-snippet">&lt;script
+  src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js"
+  defer
+&gt;&lt;/script&gt;
+&lt;aiconnect-chat
+  variant="popup"
+  system="Answer general questions. Explain that you cannot read the site content."
+&gt;&lt;/aiconnect-chat&gt;</code></pre>
+              <p class="copy-status" role="status"></p>
+            </div>
+            <p class="reference"><a href="https://tensorpass.app/docs/without-code#a-page-that-takes-html">Official HTML instructions <span aria-hidden="true">↗</span></a> <a href="https://tensorpass.app/docs/modules/web-components#load-the-script">Web Components reference <span aria-hidden="true">↗</span></a></p>
+          </div>
+        </details>
+
+        <details>
+          <summary id="wordpress-route"><h3>WordPress</h3></summary>
+          <div class="route-body">
+            <p>Start with <strong>WordPress 6.5 or later, PHP 8.1</strong> and permission to upload plugins. If you need <code>aiconnect.zip</code>, the linked quickstart describes a developer build with Node.js 26+, npm, bash and zip.</p>
+            <ol class="steps">
+              <li>If you already have the ZIP, open <strong>Plugins → Add New Plugin → Upload Plugin</strong>, upload it and activate AI Connect. If you need the ZIP, hand off the build instructions to a developer before starting the upload.</li>
+              <li>Add the <strong>AI Connect Chat</strong> block or use the shortcode below. Enter your public site key under <strong>Settings → AI Connect</strong> for the keyed visitor benefits.</li>
+              <li>On staging, check the block or shortcode, the visitor access route, and an answer grounded in a public post. Check that content behind membership or password gates stays protected on your setup.</li>
+            </ol>
+            <div class="code-sample">
+              <div class="code-header"><span>WordPress shortcode</span><button class="copy-button" type="button" data-copy="wp-snippet" hidden>Copy shortcode</button></div>
+              <pre><code id="wp-snippet">[aiconnect_chat variant="popup" heading="Ask about our site"]</code></pre>
+              <p class="copy-status" role="status"></p>
+            </div>
+            <p>The plugin provides MCP search and retrieval for published content. If web sign-in fails, check that the plugin’s <code>sign-in.html</code> is served from the site’s own origin.</p>
+            <p class="reference"><a href="https://tensorpass.app/docs/quickstart/wordpress">WordPress quickstart and ZIP build <span aria-hidden="true">↗</span></a> <a href="first-run-clinic.html">Site-owner case study and feedback card <span aria-hidden="true">↗</span></a></p>
+          </div>
+        </details>
+
+        <details>
+          <summary id="developer-route"><h3>Developer SDK</h3></summary>
+          <div class="route-body">
+            <ol class="steps">
+              <li>Pick the integration for your stack. Use the Web Component for a framework-independent UI. In React, follow the quickstart for <code>@tensorpass/aiconnect</code> and <code>@tensorpass/aiconnect-react</code> with React 19 or later. For a custom JavaScript UI, use the core client through a bundler and build the connection controls and conversation interface.</li>
+              <li>In React, create an <code>AiConnect</code> client with your public <code>siteKey</code>, wrap the app in <code>AiConnectProvider</code> and render a module such as <code>AiChatPopup</code>.</li>
+              <li>For grounded answers, expose the site data you intend to share as Model Context Protocol (MCP) tools. Point the module’s <code>mcp</code> attribute or prop at your running endpoint. Leave it off until that endpoint works.</li>
+              <li>Verify the tool list and a representative question on staging. Check that the tools return only intended content, and test visitor authorization, provider limits and unavailable-service behavior.</li>
+            </ol>
+            <p class="reference"><a href="https://github.com/tensorpass/aiconnect#quickstart-with-react">GitHub React quickstart <span aria-hidden="true">↗</span></a> <a href="https://tensorpass.app/docs/quickstart/javascript">JavaScript quickstart <span aria-hidden="true">↗</span></a> <a href="https://tensorpass.app/docs/guides/mcp-tools">MCP tools guide <span aria-hidden="true">↗</span></a></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section access-section" id="access" aria-labelledby="access-title">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">Visitor access</p>
+          <h2 id="access-title">Who can get an answer?</h2>
+          <p>Loading the chat interface and getting an AI response are separate steps. Responses depend on network access and an available provider or free-answer service.</p>
+        </div>
+        <div class="access-grid">
+          <article class="access-card">
+            <span class="access-tag">Wallet or app</span>
+            <h3>Visitor has AI Wallet</h3>
+            <p>They use the extension or a supported TensorPass app setup, connect a supported AI account, and approve the site on first use. Usage counts against the visitor’s provider plan, credits or key.</p>
+          </article>
+          <article class="access-card featured">
+            <span class="access-tag">Public site key set</span>
+            <h3>Visitor has no wallet</h3>
+            <p>With free answers enabled, a visitor without a connected account can get up to 3 answers in 24 hours through TensorPass’s free-answer service. The web connection offers sign-in with a TensorPass plan or an OpenRouter account.</p>
+          </article>
+          <article class="access-card">
+            <span class="access-tag">No site key set</span>
+            <h3>Visitor has no wallet</h3>
+            <p>The documented choices are to install AI Wallet or sign in with an OpenRouter account. The OpenRouter route depends on that account’s available models or credits.</p>
+          </article>
+        </div>
+        <aside class="key-note" aria-labelledby="key-title">
+          <div class="key-glyph" aria-hidden="true">⌘</div>
+          <div>
+            <h3 id="key-title">What the site key unlocks</h3>
+            <p>A public <code>tpk_</code> key identifies your site and works on localhost. It enables free answers, TensorPass web sign-in, Explore eligibility and the Claude/ChatGPT connector. Explore also requires a file or DNS record on your domain. The connector uses the MCP tools you expose. A site owner must sign in to TensorPass to obtain a key.</p>
+            <p class="reference"><a href="https://tensorpass.app/docs/quickstart/site-key">Site-key quickstart <span aria-hidden="true">↗</span></a> <a href="https://tensorpass.app/docs/providers/web-accounts">Web accounts <span aria-hidden="true">↗</span></a> <a href="https://tensorpass.app/help">Visitor help <span aria-hidden="true">↗</span></a></p>
+          </div>
+        </aside>
+        <p class="access-privacy">For a trial, use public or invented questions. AI Wallet keeps provider credentials in the wallet. Web sign-in stores a credential in that site’s browser storage, and the free-answer service sends questions to model providers. <a href="https://tensorpass.app/docs/providers/web-accounts">Read the web-account details</a> and <a href="https://tensorpass.app/docs/quickstart/site-key#free-answers">free-answer data use</a>.</p>
+      </div>
+    </section>
+
+    <section class="section preview-section container" id="preview" aria-labelledby="preview-title">
+      <div class="preview-copy">
+        <p class="eyebrow">Live component</p>
+        <h2 id="preview-title">Try the actual chat UI</h2>
+        <p>This lab loads TensorPass’s <code>&lt;aiconnect-chat&gt;</code> directly from jsDelivr on request. It uses the exact <strong>0.1.27</strong> release documented on the Web Components page.</p>
+        <ul class="preview-checks">
+          <li>This lab has <strong>no site key</strong> by default. Free answers and TensorPass web sign-in are unavailable in that mode.</li>
+          <li><strong>Getting a response</strong> requires a supported wallet or app with a connected AI account, or the documented OpenRouter web flow. Use HTTP localhost for account and site-key checks.</li>
+          <li>This lab has <strong>no MCP endpoint</strong>. The model gets instructions and cannot read this guide.</li>
+        </ul>
+      </div>
+
+      <div class="preview-panel">
+        <div class="preview-header">
+          <span id="component-title">AI Connect Web Component</span><code>v0.1.27</code>
+        </div>
+        <div class="preview-body" id="preview-body" role="region" aria-labelledby="component-title" tabindex="-1">
+          <div id="preview-placeholder">
+            <span class="preview-glyph" aria-hidden="true">✦</span>
+            <h3>Load the component</h3>
+            <p>This contacts jsDelivr for the official SDK. You can inspect the interface without submitting a question.</p>
+            <button class="button primary" id="load-component" type="button" hidden>Load AI Connect <span aria-hidden="true">↗</span></button>
+            <p><a href="#paths">Continue with the written setup guide</a></p>
+            <noscript><p>Enable JavaScript to load the live component.</p></noscript>
+          </div>
+          <!-- Optional: set site-key to your own public tpk_ value before loading the component. -->
+          <aiconnect-chat id="live-chat" variant="inline" heading="AI Connect lab chat"
+            system="You are the AI chat in a local onboarding lab. Explain general AI chat integration concepts briefly. You have no site tools or access to site content. If asked about this site's contents, explain that limitation."
+            hidden></aiconnect-chat>
+        </div>
+        <p class="preview-status" id="preview-status" role="status" data-state="idle">SDK idle · no chat response verified</p>
+      </div>
+    </section>
+
+    <section class="sources" id="sources" aria-labelledby="sources-title">
+      <div class="container sources-inner">
+        <div>
+          <h2 id="sources-title">Official sources</h2>
+          <p>Local evaluation project for a TensorPass Content &amp; Community Lead application. See the <a href="first-run-clinic.html#evidence">onboarding findings</a> and <a href="first-run-clinic.html#verification">verification notes</a>.</p>
+        </div>
+        <ul>
+          <li><a href="https://tensorpass.app/docs/without-code">Without code <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/tensorpass/aiconnect">AI Connect on GitHub <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>AI Connect Onboarding Lab</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
